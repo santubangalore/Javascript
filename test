@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+    "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "options": { "baseURL": "http://localhost:11434/v1" },
+      "models": { "gemma4:latest": {} }
+    },
+     "google": {
+      "models":{ "antigravity-claude-sonnet-4-5-thinking" : {
+        "name": "Anti Gravity Claude-sonnet-4-5-thinking",
+        "limit": {"context": 200000, "output": 10000},
+        "modalities": {"input": ["text","image","pdf"], "output": ["text"]},
+        "variants": {
+          "low": {"thinkingconfig": {"thinkingBudget": 200000, "output": 10000}},
+          "medium": {"thinkingconfig": {"thinkingBudget": 200000, "output": 1000}}
+         }
+       }
+     }
+   }
+  },
+  "plugin": ["opencode-antigravity-auth@beta"],
+
+}
